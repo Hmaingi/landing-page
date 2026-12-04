@@ -26,7 +26,6 @@ function ContactForm() {
 
   const selectedUseCase =
     useCaseNames[searchParams.get("useCase")] || "";
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -34,6 +33,8 @@ function ContactForm() {
     useCase: selectedUseCase,
     message: "",
   });
+  const [submissionState, setSubmissionState] = useState("idle");
+  const [submissionMessage, setSubmissionMessage] = useState("");
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -44,25 +45,41 @@ function ContactForm() {
     }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setSubmissionState("sending");
+    setSubmissionMessage("");
 
-    console.log("EquiKai inquiry:", formData);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json();
 
-    alert("Thank you. Your inquiry has been received.");
+      if (!response.ok) throw new Error(result.error);
+
+      setSubmissionState("success");
+      setSubmissionMessage("Thank you. Your appointment request has been sent.");
+      setFormData({ name: "", email: "", phone: "", useCase: "", message: "" });
+    } catch (error) {
+      setSubmissionState("error");
+      setSubmissionMessage(error.message || "We could not send your request. Please try again.");
+    }
   }
 
   return (
     <main>
       <section className="contact-hero">
         <div className="container">
-          <p className="eyebrow">CONTACT EQUIKAI</p>
+          <p className="eyebrow">PRIVATE MEMBERSHIP</p>
 
-          <h1>Let's start a conversation.</h1>
+          <h1>Book a private appointment.</h1>
 
           <p>
-            Tell us a little about yourself and what you are interested in.
-            We will get back to you.
+            Tell us a little about your horse and the care you are looking for.
+            Send your request here and it will go directly to our team.
           </p>
         </div>
       </section>
@@ -71,14 +88,13 @@ function ContactForm() {
         <div className="container">
           <div className="contact-layout">
             <div className="contact-copy">
-              <p className="eyebrow">INQUIRE ABOUT EQUIKAI</p>
+              <p className="eyebrow">PRIVATE APPOINTMENT</p>
 
-              <h2>Tell us what you need.</h2>
+              <h2>Let&apos;s start with your horse.</h2>
 
               <p>
-                Whether you are a horse owner, trainer, veterinarian, breeder,
-                insurer, regulator or equestrian professional, we would like
-                to hear from you.
+                EquiKai is a considered, members-only experience. Share a
+                little context and we will take it from there.
               </p>
             </div>
 
@@ -142,15 +158,28 @@ function ContactForm() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us what you would like to know..."
+                  placeholder="Tell us about your horse and what you would like to protect..."
                   rows={6}
                   required
                 />
               </label>
 
-              <button type="submit" className="button button-primary">
-                Send Inquiry
+              <button
+                type="submit"
+                className="button button-primary"
+                disabled={submissionState === "sending"}
+              >
+                {submissionState === "sending" ? "Sending…" : "Send appointment request"}
               </button>
+
+              {submissionMessage && (
+                <p
+                  className={`contact-form-status ${submissionState}`}
+                  role="status"
+                >
+                  {submissionMessage}
+                </p>
+              )}
             </form>
           </div>
         </div>

@@ -12,12 +12,11 @@ export default function Navbar() {
         </Link>
 
         <div className="nav-links">
-          <Link href="/product">Product</Link>
-          <Link href="/app">EquiKai App</Link>
-          <Link href="/use-cases">Use Cases</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/#pilot" className="button">
-            Join the waitlist
+          <Link href="/product">Approach</Link>
+          <Link href="/use-cases">Who it is for</Link>
+          <Link href="/contact?reason=appointment">Contact</Link>
+          <Link href="/contact?reason=appointment" className="button">
+            Book an appointment
           </Link>
         </div>
       </nav>

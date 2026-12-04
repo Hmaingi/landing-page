@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "EquiKai App | Horse Health Monitoring",
+  title: "EquiKai App | Private Equine Care",
 };
 
 export default function AppPage() {
@@ -11,10 +11,10 @@ export default function AppPage() {
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow">The EquiKai App</p>
-            <h1>Your horse's health. At a glance.</h1>
+            <h1>Earlier care. In one private view.</h1>
             <p>
-              Turn connected sensor data into a clearer picture of health,
-              movement, location, and change.
+              A quieter way to notice change and make more considered care
+              decisions.
             </p>
           </div>
         </section>
@@ -35,10 +35,10 @@ export default function AppPage() {
                 <div className="app-list-item">
                   <span>01</span>
                   <div>
-                    <h3>Health</h3>
+                    <h3>Prevent disease</h3>
                     <p>
-                      Review the health information being collected from your
-                      horse.
+                      Notice changes in wellbeing before they become a larger
+                      concern.
                     </p>
                   </div>
                 </div>
@@ -46,9 +46,9 @@ export default function AppPage() {
                 <div className="app-list-item">
                   <span>02</span>
                   <div>
-                    <h3>Activity</h3>
+                    <h3>Prevent injury</h3>
                     <p>
-                      Understand movement and activity patterns over time.
+                      Put strain, recovery and routine into context.
                     </p>
                   </div>
                 </div>
@@ -56,10 +56,10 @@ export default function AppPage() {
                 <div className="app-list-item">
                   <span>03</span>
                   <div>
-                    <h3>Location</h3>
+                    <h3>Protect performance</h3>
                     <p>
-                      Maintain visibility of connected horses and their
-                      location.
+                      Make every next step with a clearer picture of the
+                      horse.
                     </p>
                   </div>
                 </div>
@@ -67,9 +67,9 @@ export default function AppPage() {
                 <div className="app-list-item">
                   <span>04</span>
                   <div>
-                    <h3>Alerts</h3>
+                    <h3>Early attention</h3>
                     <p>
-                      Surface signals that may need attention.
+                      Surface signals that may deserve a closer look.
                     </p>
                   </div>
                 </div>
@@ -133,10 +133,10 @@ export default function AppPage() {
         <section className="final-cta">
           <div className="container">
             <p className="eyebrow">EquiKai App</p>
-            <h2>Connected care starts with better information.</h2>
+            <h2>Private care starts with a conversation.</h2>
 
-            <Link href="/#pilot" className="button button-light">
-              Join the waitlist
+            <Link href="/contact?reason=appointment" className="button button-light">
+              Book an appointment
             </Link>
           </div>
         </section>

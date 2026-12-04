@@ -8,7 +8,7 @@ const useCases = {
     eyebrow: "FOR HORSE OWNERS",
     imageLabel: "Horse Owners Image",
     description:
-      "EquiKai gives horse owners greater visibility into the horses they care about, bringing health, movement and location information together in one place.",
+      "EquiKai gives horse owners an earlier point of view, helping them protect wellbeing and reduce avoidable risk.",
     sections: [
       {
         title: "Know more between check-ins.",
@@ -18,12 +18,12 @@ const useCases = {
       {
         title: "Understand changes.",
         text:
-          "Monitoring health and movement information can make changes easier to notice and investigate, supporting more informed decisions about everyday care.",
+          "Earlier signals can make changes easier to notice and investigate, supporting more informed decisions about everyday care.",
       },
       {
         title: "Stay connected.",
         text:
-          "With health, movement and location information brought together, owners can have a clearer picture of their horse's day-to-day activity.",
+          "With a clearer picture of a horse's routine, owners can make more considered day-to-day decisions.",
       },
     ],
   },
@@ -68,7 +68,7 @@ const useCases = {
       {
         title: "Bring monitoring into the conversation.",
         text:
-          "Health and movement information can provide additional context alongside professional examination and clinical judgement.",
+          "Earlier signals can provide additional context alongside professional examination and clinical judgement.",
       },
       {
         title: "Support earlier attention.",
@@ -168,7 +168,7 @@ const useCases = {
       {
         title: "Stay informed.",
         text:
-          "EquiKai brings health, movement and location information together so important changes are easier to notice.",
+          "EquiKai brings early signals into one private view so important changes are easier to notice.",
       },
       {
         title: "Because every horse matters.",
@@ -243,25 +243,25 @@ export default async function UseCaseDetailPage({ params }) {
         </div>
       </section>
 
-      {/* INQUIRE CTA */}
+      {/* APPOINTMENT CTA */}
       <section className="section use-case-inquire">
         <div className="container">
           <div className="use-case-inquire-card">
             <div>
-              <p className="eyebrow">INTERESTED IN EQUIKAI?</p>
+              <p className="eyebrow">PRIVATE APPOINTMENTS</p>
 
               <h2>
                 Let's talk about EquiKai for {useCase.title.toLowerCase()}.
               </h2>
 
               <p>
-                Tell us what you are looking for and our team can continue the
-                conversation with you.
+                Tell us what you are looking for and we can arrange a private
+                appointment with you.
               </p>
             </div>
 
-            <Link href={`/contact?useCase=${slug}`} className="button button-primary">
-              Inquire about EquiKai
+            <Link href={`/contact?reason=appointment&useCase=${slug}`} className="button button-primary">
+              Book an appointment
             </Link>
           </div>
         </div>

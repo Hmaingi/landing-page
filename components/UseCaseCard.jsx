@@ -64,10 +64,10 @@ export default function UseCaseCard({ item, index }) {
         </p>
 
         <Link
-          href={`/use-cases/${item.slug}`}
+          href={`/contact?reason=appointment&useCase=${item.slug}`}
           className="case-card-link"
         >
-          Learn more
+          Book an appointment
           <span aria-hidden="true">→</span>
         </Link>
       </div>
