@@ -6,6 +6,9 @@ export const metadata = {
   title: "EquiKai | Private Equine Care",
   description:
     "EquiKai is a private equine intelligence service designed around prevention and considered care.",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
