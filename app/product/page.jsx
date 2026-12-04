@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "EquiKai | Preventive Equine Care",
   description:
